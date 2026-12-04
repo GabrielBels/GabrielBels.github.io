@@ -51,20 +51,6 @@
             <a class="btn btn-primary btn-lg" href="mailto:gabriel.mhb@gmail.com">Email me <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn-ghost btn-lg" href="assessment.html">See the Agent-Ready Assessment</a>
           </div>
-          <div class="hero-stack">
-            <div>
-              <span class="chips-label">Your stack</span>
-              <ul class="chips chips-dark" aria-label="Product stacks">
-                <li>.NET</li><li>Python</li><li>TypeScript / Node.js</li><li>Go</li>
-              </ul>
-            </div>
-            <div>
-              <span class="chips-label">AI tooling</span>
-              <ul class="chips chips-dark" aria-label="AI tooling">
-                <li>MCP</li><li>Microsoft Agent Framework</li><li>Microsoft.Extensions.AI</li><li>Azure OpenAI</li><li>OpenAI</li><li>Anthropic</li>
-              </ul>
-            </div>
-          </div>
         </div>
         <figure class="term">
           <div class="term-bar" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span><span class="term-title">mcp-server · tools/call</span><span class="term-tag">example</span></div>
@@ -120,7 +106,7 @@
         <div class="pricing">
           <article class="plan plan-featured" id="assessment">
             <span class="plan-badge">Start here</span>
-            <h3 class="plan-name"><span class="ico ico-grad"><svg class="i" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>Agent-Ready Assessment</h3>
+            <h3 class="plan-name">Agent-Ready Assessment</h3>
             <p class="plan-price"><span class="amount">US$2,500</span><span class="per">fixed</span></p>
             <ul class="chips plan-meta"><li>5 business days</li></ul>
             <ul class="ticks">
@@ -136,9 +122,9 @@
           </article>
 
           <article class="plan">
-            <h3 class="plan-name"><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span>MCP Server Sprint</h3>
+            <h3 class="plan-name">MCP Server Sprint</h3>
             <p class="plan-price"><span class="from">From</span><span class="amount">US$7,500</span></p>
-            <ul class="chips plan-meta"><li>3–4 weeks</li><li>PRs in your repo</li></ul>
+            <ul class="chips plan-meta"><li>3–4 weeks</li></ul>
             <p class="plan-desc">Over your existing APIs, for Claude, ChatGPT, Copilot and other AI clients.</p>
             <ul class="ticks">
               <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>5–10 tools over your APIs</span></li>
@@ -152,7 +138,7 @@
           </article>
 
           <article class="plan">
-            <h3 class="plan-name"><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></span>Fractional AI Engineer</h3>
+            <h3 class="plan-name">Fractional AI Engineer</h3>
             <p class="plan-price"><span class="from">From</span><span class="amount">US$1,800</span><span class="per">/month</span></p>
             <ul class="chips plan-meta"><li>3-month minimum</li></ul>
             <div class="tiers">
@@ -181,16 +167,14 @@
         </div>
         <div class="proof-grid">
           <article class="proof">
-            <div class="proof-head"><span class="ico ico-grad"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span class="proof-name">integridens</span><span class="status">In production</span></div>
             <div class="proof-body">
-              <ul class="tags"><li>SaaS I co-founded</li><li>.NET 10</li><li>AI agents</li></ul>
+              <span class="status">In production</span>
               <h3>Integridens: AI agents in production</h3>
               <p>AI agents browse; plain code does everything that has to be exact.</p>
               <div class="claim"><span class="claim-big">0</span><p>claim statuses set by hand: paid, denied and recovered come only from the insurer's statement</p></div>
               <ul class="ticks">
                 <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Insurer payment statements read automatically from PDF, in batches, with duplicate protection</span></li>
                 <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>An autonomous agent that reviews on its own: zero reviews triggered by hand</span></li>
-                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>7,000+ automated tests and 37 custom Roslyn analyzer rules</span></li>
               </ul>
               <div class="proof-links">
                 <a class="link-arrow" href="case-study-integridens.html">Read the case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -199,9 +183,8 @@
           </article>
 
           <article class="proof">
-            <div class="proof-head"><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-git-pr"/></svg></span><span class="proof-name">integricode</span><span class="status status-violet">Open source</span></div>
             <div class="proof-body">
-              <ul class="tags"><li>.NET 10</li><li>Microsoft Agent Framework</li></ul>
+              <span class="status status-violet">Open source</span>
               <h3>Integricode: an AI code reviewer that has to show its evidence</h3>
               <p>OpenAI, Azure OpenAI and Anthropic behind one <code>IChatClient</code>. Reviews a production SaaS codebase.</p>
               <div class="claim"><p>A finding is published only if it points at a real changed line and quotes the requirement word for word.</p></div>
@@ -213,9 +196,8 @@
           </article>
 
           <article class="proof">
-            <div class="proof-head"><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></span><span class="proof-name">mira</span><span class="status status-cyan">Autonomous</span></div>
             <div class="proof-body">
-              <ul class="tags"><li>Ticket to PR</li><li>AI engineering</li></ul>
+              <span class="status status-cyan">Autonomous</span>
               <h3>Mira: from ticket to reviewed pull request, autonomously</h3>
               <p>An autonomous AI engineering agent I built. It picks up tickets, investigates the codebase, writes the change in an isolated worker and opens the PR on its own.</p>
               <ul class="ticks">
@@ -248,16 +230,6 @@
             <h2 id="principles-title">The model proposes. <span class="grad-text">Code decides.</span></h2>
             <p>Money, permissions and customer data are checked in plain code before anything counts.</p>
           </div>
-          <div class="mini-flow" aria-hidden="true">
-            <div class="mini-step"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg><span><b>model</b> proposes refund_invoice</span></div>
-            <div class="mini-arrow"></div>
-            <div class="mini-step"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span><b>code</b> checks tenant, scope, allow-list</span></div>
-            <div class="mini-arrow"></div>
-            <div class="mini-split">
-              <div class="mini-step ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>it counts</span></div>
-              <div class="mini-step no"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>run stops</span></div>
-            </div>
-          </div>
           <ul class="principle-list">
             <li><span class="ico ico-dark"><svg class="i" aria-hidden="true"><use href="#i-message-alert"/></svg></span>Untrusted input stays data</li>
             <li><span class="ico ico-dark"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>Off by default, fail closed</li>
@@ -268,42 +240,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="process-title">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="kicker">Process</p>
-          <h2 id="process-title">How it works</h2>
-        </div>
-        <ol class="timeline">
-          <li>
-            <span class="t-num">01</span>
-            <h3>Fit call</h3>
-            <ul class="chips"><li>30 min · no cost</li></ul>
-            <p>Your product, stack and goals.</p>
-          </li>
-          <li>
-            <span class="t-num">02</span>
-            <h3>Agent-Ready Assessment</h3>
-            <ul class="chips"><li>5 business days</li></ul>
-            <p>Report, readout call, fixed quote.</p>
-          </li>
-          <li>
-            <span class="t-num">03</span>
-            <h3>Sprint</h3>
-            <ul class="chips"><li>3–4 weeks</li></ul>
-            <p>PRs in your repo, a demo every week.</p>
-          </li>
-          <li>
-            <span class="t-num">04</span>
-            <h3>Retainer</h3>
-            <ul class="chips"><li>optional</li></ul>
-            <p>I keep improving what we shipped.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-alt" aria-labelledby="about-title">
+    <section class="section" aria-labelledby="about-title">
       <div class="wrap">
         <div class="about">
           <img class="avatar" src="images/gabriel-belisario.webp" width="176" height="176" alt="Gabriel Belisario" loading="lazy" decoding="async">
@@ -311,7 +248,6 @@
             <p class="kicker">About</p>
             <h2 id="about-title">Gabriel Belisario</h2>
             <p>Engineer in Brazil. Production software since 2021, working with US teams since 2023. Co-founder of Integridens.</p>
-            <ul class="chips"><li>Kafka</li><li>MassTransit</li><li>GraphQL</li><li>PostgreSQL</li></ul>
           </div>
           <div class="about-links">
             <a class="btn btn-outline btn-sm" href="https://www.linkedin.com/in/gabrielbels/"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
@@ -321,7 +257,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="faq-title">
+    <section class="section section-alt" aria-labelledby="faq-title">
       <div class="wrap split">
         <div class="split-intro">
           <p class="kicker">FAQ</p>
