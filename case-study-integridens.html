@@ -69,10 +69,12 @@
 
     <section aria-label="Results">
       <div class="wrap">
-        <ul class="results lift">
+        <ul class="results results-6 lift">
+          <li class="result"><span class="result-big">1,600+</span><p>insurer statements pulled from 9 portals by AI agents in two months</p></li>
+          <li class="result"><span class="result-big">99.2%</span><p>of 31,000+ claim records ingested without error</p></li>
+          <li class="result"><span class="result-big">−24%</span><p>billed value denied by insurers since adoption (21% → 16%)</p></li>
           <li class="result"><span class="result-big">0</span><p>claim statuses set by hand: paid, denied and recovered come only from the insurer's statement</p></li>
-          <li class="result"><span class="result-big">PDF</span><p>Insurer payment statements read automatically from PDF, in batches, with duplicate protection</p></li>
-          <li class="result"><span class="result-big">0</span><p>reviews triggered by hand: an autonomous agent reviews on its own</p></li>
+          <li class="result"><span class="result-big">800+</span><p>automated tests on the agent pipeline</p></li>
           <li class="result"><span class="result-big">US$0.21</span><p>reference cost of one agent run</p></li>
         </ul>
       </div>
@@ -136,7 +138,7 @@
             <p>.NET 10 and PostgreSQL. Idempotent ingestion: a byte-identical statement is caught by its content hash, and batches it already holds are skipped.</p>
           </li>
         </ol>
-        <p class="arch-out"><svg class="i" aria-hidden="true"><use href="#i-log"/></svg><span>Every run ends as</span><span class="arch-out-pair"><span class="badge badge-ok">SUCCESS</span> or <span class="badge badge-bad">FAILURE</span></span><span>with the reason.</span></p>
+        <p class="arch-out"><svg class="i" aria-hidden="true"><use href="#i-log"/></svg><span>Every run ends as</span><span class="arch-out-pair"><span class="badge badge-ok">SUCCESS</span> or <span class="badge badge-bad">FAILURE</span></span><span>with the reason, reported to Discord with portal screenshots on failure.</span></p>
         <p class="fine">Each agent runs on OpenAI; a turn falls back to Anthropic when the primary can't run it.</p>
 
         <div class="compare">
@@ -210,9 +212,21 @@
         <div class="section-head">
           <p class="kicker">How it's built</p>
           <h2 id="built-title">The same discipline, applied to the code</h2>
-          <p class="section-lead">Much of the code is written with AI coding agents. The rules hold whoever writes it.</p>
+          <p class="section-lead">Much of the code is written by AI coding agents: an autopilot takes each approved ticket through implementation, independent review, fixes and tests, then merges it. The rules hold whoever writes it.</p>
         </div>
         <div class="grid-3">
+          <div class="stat-card">
+            <span class="result-big">15×</span>
+            <p>more pull requests merged per week since the autopilot started (3.8 → 57).</p>
+          </div>
+          <div class="stat-card">
+            <span class="result-big">63</span>
+            <p>tickets taken from approved spec to merged pull request in 3 weeks, up to 9 at once.</p>
+          </div>
+          <div class="stat-card">
+            <span class="result-big">0</span>
+            <p>reviews triggered by hand: an autonomous agent reviews on its own.</p>
+          </div>
           <div class="stat-card">
             <span class="result-big">7,000+</span>
             <p>automated tests in the platform.</p>
@@ -223,8 +237,8 @@
           </div>
           <div class="stat-card">
             <span class="ico ico-grad"><svg class="i" aria-hidden="true"><use href="#i-git-pr"/></svg></span>
-            <h3>Autonomous AI review</h3>
-            <p>on the pull requests, plus continuous deployment and daily encrypted backups.</p>
+            <h3>Continuous deployment</h3>
+            <p>with daily encrypted backups.</p>
           </div>
         </div>
       </div>
@@ -251,7 +265,7 @@
             <a class="btn btn-outline" href="agent-ready-checklist.html">Read the 8-point checklist</a>
           </div>
         </div>
-        <p class="fine">No clinic, insurer, patient or operational figures appear on this page.</p>
+        <p class="fine">No clinic, insurer or patient is named on this page. The denial rate compares the periods before and after adoption: an association, not proof of cause.</p>
       </div>
     </section>
   </main>

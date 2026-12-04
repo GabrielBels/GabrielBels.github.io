@@ -697,6 +697,7 @@ code {
 .result p { margin: 0; color: var(--ink-2); font-size: 0.93rem; font-weight: 500; }
 @media (max-width: 1023px) { .results { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .results { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1024px) { .results-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .flowline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 1.5rem; }
 .flowline span { padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
