@@ -486,7 +486,7 @@ code {
 
 /* ---------- Proof ---------- */
 
-.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 1023px) { .proof-grid { grid-template-columns: minmax(0, 1fr); } }
 
 .proof {

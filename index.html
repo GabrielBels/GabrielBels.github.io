@@ -254,6 +254,20 @@
               <div class="claim claim-end"><p>People only approve the merge.</p></div>
             </div>
           </article>
+
+          <article class="proof">
+            <div class="proof-body">
+              <span class="status status-violet">Agentic RAG</span>
+              <h3>orgmem: shared memory for a team's AI coding agents</h3>
+              <p>An agentic RAG I built for Claude Code and Codex. The agent decides when to look up past decisions, incidents and team preferences, and saves what it learns, through MCP tools and a .NET CLI.</p>
+              <ul class="ticks">
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>At the end of a session, a background agent saves its durable lessons</span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>PostgreSQL + pgvector with row-level security: each team reads everything and writes only its own</span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Saves offline and syncs when the database is back</span></li>
+              </ul>
+              <div class="claim claim-end"><p>Embeddings run on ONNX on your own machines: no text goes to an outside embedding API.</p></div>
+            </div>
+          </article>
         </div>
 
         <a class="repo" href="https://github.com/GabrielBels/agent-ready-mcp-dotnet">
