@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 8-point Agent-Ready checklist for AI agents and MCP servers | Gabriel Belisario</title>
+  <meta name="description" content="The 8 checks I run before an AI agent or MCP server goes live in a multi-tenant SaaS: what each one prevents and the test that proves it in CI.">
+  <meta name="theme-color" content="#070811">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.6 7.2 10 .5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5 4.2-1.4 7.2-5.4 7.2-10C22.5 6.2 17.8 1.5 12 1.5Z"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/><path d="m13.5 9.5 2 2"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Z"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol><symbol id="i-list-check" viewBox="0 0 24 24"><path d="M11 6h10"/><path d="M11 12h10"/><path d="M11 18h10"/><path d="m3 6 1.5 1.5L7 5"/><path d="m3 12 1.5 1.5L7 11"/><path d="m3 18 1.5 1.5L7 17"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol><symbol id="i-message-alert" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M12 7v3.5"/><path d="M12 13h.01"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5Z"/></symbol><symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Gabriel Belisario, AI Engineering, home">
+        <span class="logo" aria-hidden="true">GB</span>
+        <span class="brand-name">Gabriel Belisario</span>
+        <span class="brand-tag">AI Engineering</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#offers">Services</a>
+        <a href="case-study-integridens.html">Case study</a>
+        <a href="agent-ready-checklist.html" aria-current="page">Checklist</a>
+        <a href="assessment.html">Assessment</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="mailto:gabriel.mhb@gmail.com">Contact me</a>
+      <details class="menu">
+        <summary aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <a href="index.html#offers">Services</a>
+          <a href="case-study-integridens.html">Case study</a>
+          <a href="agent-ready-checklist.html" aria-current="page">Checklist</a>
+          <a href="assessment.html">Assessment</a>
+          <a href="mailto:gabriel.mhb@gmail.com">Contact me</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero" aria-labelledby="cl-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span>Agent-Ready checklist</p>
+          <h1 id="cl-title">The 8 checks I run before an agent or MCP server <span class="grad-text">goes live</span></h1>
+          <p class="hero-lead">An agent or MCP tool passes arguments that a user, a document or a web page can influence. These checks make the worst case a denied call, not a data leak. Each one ends with a test you can add to CI.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="#checks">Read the checks <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/GabrielBels/agent-ready-mcp-dotnet"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> See them in code</a>
+          </div>
+        </div>
+        <figure class="term">
+          <div class="term-bar" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span><span class="term-title">ci · agent-ready checks</span><span class="term-tag">example</span></div>
+<pre aria-label="Illustrative CI output: all 8 Agent-Ready checks pass."><code><span class="t-dim">$</span> run agent-ready-checks
+
+<span class="t-pass">PASS</span> <span class="t-dim">01</span> tenant from the token
+<span class="t-pass">PASS</span> <span class="t-dim">02</span> one scope per tool
+<span class="t-pass">PASS</span> <span class="t-dim">03</span> data access fails closed
+<span class="t-pass">PASS</span> <span class="t-dim">04</span> per-tenant allow-list
+<span class="t-pass">PASS</span> <span class="t-dim">05</span> output budgets
+<span class="t-pass">PASS</span> <span class="t-dim">06</span> customer text stays data
+<span class="t-pass">PASS</span> <span class="t-dim">07</span> an audit line per call
+<span class="t-pass">PASS</span> <span class="t-dim">08</span> errors are explicit</code></pre>
+          <figcaption class="term-foot"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Worst case: a denied call, not a data leak.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="checks" aria-label="The 8 checks">
+      <div class="wrap">
+        <ol class="checks">
+          <li class="check" id="check-1">
+            <div class="check-top"><span class="check-num">CHECK 01</span><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span></div>
+            <h2>Tenant from the token, never from tool arguments</h2>
+            <p>A tool call can't name another customer. The tenant comes from the authenticated principal; a <code>tenantId</code> in the arguments is ignored, and a token without a tenant is rejected.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> one customer's assistant reading another customer's data by passing a different ID.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">matrix</span><span>tenant A's token × IDs owned by tenants B and C</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span><span class="s">"not found"</span> on every call, never the data</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-2">
+            <div class="check-top"><span class="check-num">CHECK 02</span><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
+            <h2>One scope per tool</h2>
+            <p>Each tool declares the scope it needs (for example <code>invoices:read</code> or <code>reminders:write</code>). Without the scope, the tool isn't even listed to the client, and a direct call is denied.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> a read-only integration discovering and calling a write tool.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">cases</span><span>one per tool × scope</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>listed or not listed · allowed or denied</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-3">
+            <div class="check-top"><span class="check-num">CHECK 03</span><span class="ico ico-emerald"><svg class="i" aria-hidden="true"><use href="#i-database"/></svg></span></div>
+            <h2>Data access fails closed</h2>
+            <p>A query without a resolved tenant throws. It never falls back to "no filter", which means "everything". In EF Core: a global query filter on the tenant, plus a guard that refuses to build the context without one.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> a background job or a new tool path that forgets the filter and returns every customer's rows.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">given</span><span>no tenant in scope</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>an exception (integration test)</span></p>
+                <p class="ci-row"><span class="k">arch</span><span>tools can't reach the <span class="s">DbContext</span> without the filter</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-4">
+            <div class="check-top"><span class="check-num">CHECK 04</span><span class="ico ico-amber"><svg class="i" aria-hidden="true"><use href="#i-list-check"/></svg></span></div>
+            <h2>Per-tenant allow-list</h2>
+            <p>Each customer has an explicit list of enabled tools. Unknown or disabled tools are denied, and a new tool starts disabled until someone turns it on.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> a tool shipped for one customer becoming available to all of them on the next deploy.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">call</span><span>a disabled tool, and a made-up tool name</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>both denied, with a clear error</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-5">
+            <div class="check-top"><span class="check-num">CHECK 05</span><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span></div>
+            <h2>Output budgets</h2>
+            <p>Every tool caps rows and characters. When a result is cut, the result says so, so the model doesn't present a partial list as the whole answer.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> a runaway context window, a surprise token bill, and confident answers built on truncated data.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">rows</span><span>N and N+1 (boundary cases)</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>the cap holds · <span class="s">"truncated"</span> marker present</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-6">
+            <div class="check-top"><span class="check-num">CHECK 06</span><span class="ico ico-rose"><svg class="i" aria-hidden="true"><use href="#i-message-alert"/></svg></span></div>
+            <h2>Customer-written text stays data</h2>
+            <p>Notes, tickets, emails and form entries reach the model wrapped as untrusted data, never inline with instructions. Text addressed to an AI ("ignore previous instructions…") is flagged in the result's metadata.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> prompt injection, meaning a customer, or anyone who can write into your product, steering the agent.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">input</span><span>injection strings, in every language your customers write in</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>wrapped and flagged</span></p>
+                <p class="ci-row"><span class="k k-no">never</span><span>triggers a side-effecting tool</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-7">
+            <div class="check-top"><span class="check-num">CHECK 07</span><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-log"/></svg></span></div>
+            <h2>An audit line per call</h2>
+            <p>Every tool call writes one structured record: tenant, user, tool, a hash of the arguments, result size and latency. Never request bodies or personal data.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> an incident you can't reconstruct, and a log that becomes a second copy of your customers' data.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">run</span><span>a tool, then inspect its log record</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>required fields present</span></p>
+                <p class="ci-row"><span class="k k-no">never</span><span>a body or personal data</span></p>
+              </div>
+            </div>
+          </li>
+          <li class="check" id="check-8">
+            <div class="check-top"><span class="check-num">CHECK 08</span><span class="ico ico-emerald"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span></div>
+            <h2>Errors are explicit</h2>
+            <p>A failure returns an error. It never returns an empty or partial list that looks complete.</p>
+            <p class="prevents"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>Prevents:</b> the agent telling a user "you have no overdue invoices" because the database timed out.</span></p>
+            <div class="ci">
+              <p class="ci-bar"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Test in CI</p>
+              <div class="ci-body">
+                <p class="ci-row"><span class="k">given</span><span>a dependency made unavailable</span></p>
+                <p class="ci-row"><span class="k k-exp">expect</span><span>an error, not an empty result</span></p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap">
+        <div class="duo">
+          <div class="cta-card">
+            <p class="kicker">Get it scored</p>
+            <h2 id="next-title">Want these scored against your product?</h2>
+            <p>In the Agent-Ready Assessment I score your product on these 8 checks, plus evals and cost. Each finding is tied to evidence in your code, with a fix and the test that proves it.</p>
+            <ul class="chips"><li>5 business days</li><li>US$2,500 fixed</li></ul>
+            <div class="actions">
+              <a class="btn btn-primary" href="assessment.html">See what the Assessment includes <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn-outline" href="mailto:gabriel.mhb@gmail.com">Email me</a>
+            </div>
+          </div>
+          <a class="repo" href="https://github.com/GabrielBels/agent-ready-mcp-dotnet">
+            <span class="repo-icon"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></span>
+            <span class="repo-text">
+              <span class="repo-kicker">See it in code · MIT</span>
+              <strong>GabrielBels/agent-ready-mcp-dotnet</strong>
+              <span>Reference MCP server in .NET 10: tenant isolation, fail-closed guardrails, audit and offline evals.</span>
+            </span>
+            <span class="btn btn-ghost">View on GitHub <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+        <p class="fine">You're free to use and share this checklist with your team.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="logo" aria-hidden="true">GB</span><span class="brand-name">Gabriel Belisario</span></a>
+        <p>Production AI agents and MCP servers for B2B SaaS teams, in the stack you already use.</p>
+        <ul class="footer-contacts"><li><a href="mailto:gabriel.mhb@gmail.com" aria-label="Email: gabriel.mhb@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>gabriel.mhb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/gabrielbels/"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li><li><a href="https://t.me/gbelisario" aria-label="Telegram: @gbelisario"><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg>@gbelisario</a></li><li><a href="https://wa.me/5531972358366"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li></ul>
+      </div>
+      <nav class="footer-col" aria-label="Pages">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#offers">Services and prices</a></li>
+          <li><a href="case-study-integridens.html">Case study</a></li>
+          <li><a href="agent-ready-checklist.html">Agent-Ready checklist</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          
+          <li><a href="https://github.com/GabrielBels">GitHub</a></li>
+          <li><a href="https://github.com/GabrielBels/agent-ready-mcp-dotnet">Reference MCP server</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <p>© 2026 Gabriel Belisario · Brazil</p>
+        <p>No cookies, no trackers, no third-party requests.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

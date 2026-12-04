@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: production AI agents that never touch the money | Gabriel Belisario</title>
+  <meta name="description" content="How a dental-insurance billing SaaS runs AI agents in production: the model navigates, plain code does everything that has to be exact, and every check fails closed.">
+  <meta name="theme-color" content="#070811">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8"/><path d="m16 7 3 3"/><path d="m13.5 9.5 2 2"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol><symbol id="i-log" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol><symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 17.5a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="m6 7 1 13h10l1-13"/><path d="M9 7V4h6v3"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 3.5v5h-5"/></symbol><symbol id="i-git-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7"/><path d="M18 15.5V9a3 3 0 0 0-3-3h-4"/><path d="m13 3.5-2.5 2.5L13 8.5"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5Z"/></symbol><symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Gabriel Belisario, AI Engineering, home">
+        <span class="logo" aria-hidden="true">GB</span>
+        <span class="brand-name">Gabriel Belisario</span>
+        <span class="brand-tag">AI Engineering</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#offers">Services</a>
+        <a href="case-study-integridens.html" aria-current="page">Case study</a>
+        <a href="agent-ready-checklist.html">Checklist</a>
+        <a href="assessment.html">Assessment</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="mailto:gabriel.mhb@gmail.com">Contact me</a>
+      <details class="menu">
+        <summary aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <a href="index.html#offers">Services</a>
+          <a href="case-study-integridens.html" aria-current="page">Case study</a>
+          <a href="agent-ready-checklist.html">Checklist</a>
+          <a href="assessment.html">Assessment</a>
+          <a href="mailto:gabriel.mhb@gmail.com">Contact me</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero hero-lift" aria-labelledby="cs-title">
+      <div class="wrap">
+        <p class="pill"><span class="pill-dot" aria-hidden="true"></span>Case study · Integridens</p>
+        <h1 id="cs-title">Production AI agents that <span class="grad-text">never touch the money</span></h1>
+        <p class="hero-lead">A dental-insurance billing SaaS collects insurers' payment statements every day: AI agents for the browsing, plain code for everything that has to be exact.</p>
+        <dl class="glance">
+          <div>
+            <dt>Product</dt>
+            <dd>Integridens, a billing SaaS for dental clinics in Brazil. My own product, not a client engagement.</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>Co-founder and lead engineer: architecture, implementation, operations.</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <ul class="chips chips-dark">
+                <li>.NET 10</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>Hangfire</li><li>Node.js agent runtime</li><li>Python PDF parsers</li><li>OpenAI + Anthropic fallback</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section aria-label="Results">
+      <div class="wrap">
+        <ul class="results lift">
+          <li class="result"><span class="result-big">0</span><p>claim statuses set by hand: paid, denied and recovered come only from the insurer's statement</p></li>
+          <li class="result"><span class="result-big">PDF</span><p>Insurer payment statements read automatically from PDF, in batches, with duplicate protection</p></li>
+          <li class="result"><span class="result-big">0</span><p>reviews triggered by hand: an autonomous agent reviews on its own</p></li>
+          <li class="result"><span class="result-big">US$0.21</span><p>reference cost of one agent run</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-title">
+      <div class="wrap split">
+        <div class="split-intro">
+          <p class="kicker">The problem</p>
+          <h2 id="problem-title">Every statement, from every insurer, every day, without a person</h2>
+          <p class="section-lead">Insurers report what they paid, underpaid or denied on their own portals, most without a public API. Someone has to log in, download and check each statement, and denials go uncontested when the deadline passes first.</p>
+          <p class="section-lead">Integridens ties every claim to its outcome. The bottleneck was the input, and no number could ever be wrong.</p>
+        </div>
+        <div>
+          <p class="list-title">Constraints</p>
+          <ul class="q-list">
+            <li class="q q-rich"><span class="ico ico-rose"><svg class="i" aria-hidden="true"><use href="#i-dollar"/></svg></span><div><h3>Money must be exact</h3><p>A wrong amount is worse than a missing one, because the clinic would act on it.</p></div></li>
+            <li class="q q-rich"><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Patient data is regulated</h3><p>By LGPD, Brazil's data protection law.</p></div></li>
+            <li class="q q-rich"><span class="ico ico-amber"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><h3>Portals change without notice</h3><p>And offer no API contract.</p></div></li>
+            <li class="q q-rich"><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><div><h3>The credentials are the clinic's own</h3><p>They can't leak into logs, prompts or files.</p></div></li>
+            <li class="q q-rich"><span class="ico ico-emerald"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><h3>A small team runs it</h3><p>So it has to recover from failures by itself and report clearly.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="kicker">The architecture</p>
+          <h2 id="arch-title">The model navigates. Code decides. Every gate fails closed.</h2>
+          <div class="flowline" aria-hidden="true">
+            <span class="fl-model">Model navigates</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="fl-code">Deterministic code decides</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span class="fl-gate">Fail-closed gates</span>
+          </div>
+        </div>
+        <ol class="arch" aria-label="Collection flow">
+          <li class="node">
+            <span class="node-tag">Script · no model</span>
+            <h3>Schedule gate</h3>
+            <p>Starts an agent turn only when something is pending, so a quiet day costs nothing in tokens.</p>
+          </li>
+          <li class="node node-model">
+            <span class="node-tag">Model navigates</span>
+            <h3>AI agent, one per clinic and insurer</h3>
+            <p>Navigates the portal, sets filters and downloads documents, following a written procedure.</p>
+            <p class="node-sub"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span><b>Secrets egress proxy.</b> The browser gets the session; the agent never sees the values.</span></p>
+          </li>
+          <li class="node node-code">
+            <span class="node-tag">Code decides</span>
+            <h3>Deterministic runner</h3>
+            <p>Login, API collection with a browser fallback, parsing, reconciliation checks, the run manifest and the send.</p>
+          </li>
+          <li class="node node-gate">
+            <span class="node-tag">Fails closed</span>
+            <h3>Gates</h3>
+            <p>Sending off by default, approved mappings only. Anything unexpected stops the run and publishes it as failed.</p>
+          </li>
+          <li class="node node-record">
+            <span class="node-tag">System of record</span>
+            <h3>Integridens</h3>
+            <p>.NET 10 and PostgreSQL. Idempotent ingestion: a byte-identical statement is caught by its content hash, and batches it already holds are skipped.</p>
+          </li>
+        </ol>
+        <p class="arch-out"><svg class="i" aria-hidden="true"><use href="#i-log"/></svg><span>Every run ends as</span><span class="arch-out-pair"><span class="badge badge-ok">SUCCESS</span> or <span class="badge badge-bad">FAILURE</span></span><span>with the reason.</span></p>
+        <p class="fine">Each agent runs on OpenAI; a turn falls back to Anthropic when the primary can't run it.</p>
+
+        <div class="compare">
+          <div class="compare-col does">
+            <h3><span class="ico ico-emerald"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>What the AI does</h3>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Navigates insurer portals</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sets filters and downloads documents</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Follows a written procedure for each insurer</li>
+            </ul>
+          </div>
+          <div class="compare-col never">
+            <h3><span class="ico ico-rose"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg></span>What it is never allowed to do</h3>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Read a password</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Parse an amount</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>Decide what gets sent</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="guard-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Guardrails</p>
+          <h2 id="guard-title">Six guardrails, enforced outside the model</h2>
+        </div>
+        <div class="grid-3">
+          <div class="feature">
+            <span class="ico ico-rose"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>
+            <h3>Off by default</h3>
+            <p>Every insurer starts with sending disabled. A dry run makes no call to the system of record.</p>
+          </div>
+          <div class="feature">
+            <span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-map"/></svg></span>
+            <h3>Approved mappings only</h3>
+            <p>How an insurer's data maps to claims is versioned. A new version needs explicit approval, and a run finalized before that approval is never sent, even after approval.</p>
+          </div>
+          <div class="feature">
+            <span class="ico ico-amber"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span>
+            <h3>Fail closed</h3>
+            <p>Unexpected portal text, a total that doesn't add up, an ambiguous amount such as "1.500", a count mismatch or a wider scope than requested stops the run and publishes it as failed.</p>
+          </div>
+          <div class="feature">
+            <span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span>
+            <h3>Credentials never reach the model</h3>
+            <p>An egress proxy resolves secrets; the agent works with a session, not a password.</p>
+          </div>
+          <div class="feature">
+            <span class="ico ico-slate"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></span>
+            <h3>Patient data is deleted</h3>
+            <p>Once the system of record accepts every batch, the run's patient files are purged. Reports carry only counts, keys, hashes and claim numbers.</p>
+          </div>
+          <div class="feature">
+            <span class="ico ico-emerald"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+            <h3>The cheaper path proved itself first</h3>
+            <p>Before API collection became the default, a live API run reproduced an archived browser run exactly, with identical key sets. With the portal's list URL broken on purpose, it fell back to the browser and finished with the same keys.</p>
+          </div>
+        </div>
+        <blockquote class="pullquote">
+          <p>Nothing is “probably right”.</p>
+          <footer>The fail-closed rule behind every run</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="built-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it's built</p>
+          <h2 id="built-title">The same discipline, applied to the code</h2>
+          <p class="section-lead">Much of the code is written with AI coding agents. The rules hold whoever writes it.</p>
+        </div>
+        <div class="grid-3">
+          <div class="stat-card">
+            <span class="result-big">7,000+</span>
+            <p>automated tests in the platform.</p>
+          </div>
+          <div class="stat-card">
+            <span class="result-big">37</span>
+            <p>custom Roslyn analyzer rules that enforce money and architecture invariants at compile time, whoever writes the code.</p>
+          </div>
+          <div class="stat-card">
+            <span class="ico ico-grad"><svg class="i" aria-hidden="true"><use href="#i-git-pr"/></svg></span>
+            <h3>Autonomous AI review</h3>
+            <p>on the pull requests, plus continuous deployment and daily encrypted backups.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap narrow-wrap">
+        <div class="lesson">
+          <p class="kicker">What I'd do differently</p>
+          <h2 id="next-title">AI where it earns its place, <span class="grad-text-dark">code everywhere else.</span></h2>
+          <p>For insurers that offer an API, the agent's turn is mostly cost: deterministic code already does the work. The next step runs those flows as plain jobs and calls the agent only when a browser is needed.</p>
+        </div>
+        <div class="cta-card">
+          <h2>What this means for your product</h2>
+          <p>The same pattern applies to an agent inside your SaaS or an MCP server over your API.</p>
+          <ul class="pattern">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>The model proposes, code decides</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>New actions start disabled</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Checks fail closed</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Evals gate the release</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="assessment.html">Start with an Agent-Ready Assessment <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline" href="agent-ready-checklist.html">Read the 8-point checklist</a>
+          </div>
+        </div>
+        <p class="fine">No clinic, insurer, patient or operational figures appear on this page.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="logo" aria-hidden="true">GB</span><span class="brand-name">Gabriel Belisario</span></a>
+        <p>Production AI agents and MCP servers for B2B SaaS teams, in the stack you already use.</p>
+        <ul class="footer-contacts"><li><a href="mailto:gabriel.mhb@gmail.com" aria-label="Email: gabriel.mhb@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>gabriel.mhb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/gabrielbels/"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li><li><a href="https://t.me/gbelisario" aria-label="Telegram: @gbelisario"><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg>@gbelisario</a></li><li><a href="https://wa.me/5531972358366"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li></ul>
+      </div>
+      <nav class="footer-col" aria-label="Pages">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#offers">Services and prices</a></li>
+          <li><a href="case-study-integridens.html">Case study</a></li>
+          <li><a href="agent-ready-checklist.html">Agent-Ready checklist</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          
+          <li><a href="https://github.com/GabrielBels">GitHub</a></li>
+          <li><a href="https://github.com/GabrielBels/agent-ready-mcp-dotnet">Reference MCP server</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <p>© 2026 Gabriel Belisario · Brazil</p>
+        <p>No cookies, no trackers, no third-party requests.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

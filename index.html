@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Engineering: production AI agents and MCP servers for B2B SaaS | Gabriel Belisario</title>
+  <meta name="description" content="I help B2B SaaS companies ship production AI agents and MCP servers in the stack they already use, with guardrails, evals and fail-closed controls. Fixed-scope, fixed-price engagements.">
+  <meta name="theme-color" content="#070811">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EGB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol><symbol id="i-message-alert" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M12 7v3.5"/><path d="M12 13h.01"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8.5"/><path d="M20 3.5v5h-5"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01"/><path d="M7 17h.01"/><path d="M11 7h6"/><path d="M11 17h6"/></symbol><symbol id="i-git-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v7"/><path d="M18 15.5V9a3 3 0 0 0-3-3h-4"/><path d="m13 3.5-2.5 2.5L13 8.5"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.6 7.2 10 .5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.4-3.5-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5 4.2-1.4 7.2-5.4 7.2-10C22.5 6.2 17.8 1.5 12 1.5Z"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5z"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3 13.8 8.2 19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16v4"/><path d="M17 18h4"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol><symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.4a2 2 0 0 0 1.7 3.1h11.4a2 2 0 0 0 1.7-3.1L14 9.5V3"/><path d="M7.5 15h9"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4V9.5Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Gabriel Belisario, AI Engineering, home">
+        <span class="logo" aria-hidden="true">GB</span>
+        <span class="brand-name">Gabriel Belisario</span>
+        <span class="brand-tag">AI Engineering</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#offers">Services</a>
+        <a href="case-study-integridens.html">Case study</a>
+        <a href="agent-ready-checklist.html">Checklist</a>
+        <a href="assessment.html">Assessment</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="mailto:gabriel.mhb@gmail.com">Contact me</a>
+      <details class="menu">
+        <summary aria-label="Open menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav class="menu-panel" aria-label="Mobile">
+          <a href="index.html#offers">Services</a>
+          <a href="case-study-integridens.html">Case study</a>
+          <a href="agent-ready-checklist.html">Checklist</a>
+          <a href="assessment.html">Assessment</a>
+          <a href="mailto:gabriel.mhb@gmail.com">Contact me</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="pill"><span class="pill-dot" aria-hidden="true"></span>AI Engineering for B2B SaaS</p>
+          <h1 id="hero-title">Ship your first production AI agent or MCP server, <span class="grad-text">inside your codebase.</span></h1>
+          <p class="hero-lead">Production AI in weeks, in the stack you already use, with guardrails, evals and fail-closed controls.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="mailto:gabriel.mhb@gmail.com">Email me <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-ghost btn-lg" href="assessment.html">See the Agent-Ready Assessment</a>
+          </div>
+          <div class="hero-stack">
+            <div>
+              <span class="chips-label">Your stack</span>
+              <ul class="chips chips-dark" aria-label="Product stacks">
+                <li>.NET</li><li>Python</li><li>TypeScript / Node.js</li><li>Go</li>
+              </ul>
+            </div>
+            <div>
+              <span class="chips-label">AI tooling</span>
+              <ul class="chips chips-dark" aria-label="AI tooling">
+                <li>MCP</li><li>Microsoft Agent Framework</li><li>Microsoft.Extensions.AI</li><li>Azure OpenAI</li><li>OpenAI</li><li>Anthropic</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <figure class="term">
+          <div class="term-bar" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span><span class="term-title">mcp-server · tools/call</span><span class="term-tag">example</span></div>
+<pre aria-label="Illustrative log: a support ticket's injected text asks for a refund; the tenant, scope and allow-list checks deny the tool call and nothing runs."><code><span class="t-dim">$</span> mcp call <span class="t-acc">refund_invoice</span>
+  <span class="t-dim">{</span> <span class="t-key">"invoice"</span>: <span class="t-str">"INV-2041"</span>, <span class="t-key">"tenant"</span>: <span class="t-str">"globex"</span> <span class="t-dim">}</span>
+  <span class="t-dim">source: ticket #4821 ·</span> <span class="t-warn">injection flagged</span>
+
+<span class="t-pass">PASS</span> auth    <span class="t-dim">token ok · tenant=</span>acme
+<span class="t-pass">PASS</span> tenant  <span class="t-dim">from token · arg ignored</span>
+<span class="t-deny">DENY</span> scope   <span class="t-dim">requires</span> invoices:write
+<span class="t-deny">DENY</span> allow   <span class="t-dim">tool disabled for</span> acme
+
+<span class="t-block">BLOCKED</span> <span class="t-dim">fail closed · 0 side effects</span>
+<span class="t-dim">audit    acme · refund_invoice · #9f3c1e</span></code></pre>
+          <figcaption class="term-foot"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Injected ticket text asks for a refund. Code says no.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap">
+        <p class="stats-cap">Integridens, in production</p>
+        <ul class="stats">
+          <li><span class="stat-num">7,000+</span><span class="stat-label">automated tests in the platform</span></li>
+          <li><span class="stat-num">37</span><span class="stat-label">custom Roslyn analyzer rules</span></li>
+          <li><span class="stat-num">US$0.21</span><span class="stat-label">reference cost of one agent run</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-title">
+      <div class="wrap split">
+        <div class="split-intro">
+          <p class="kicker">The gap</p>
+          <h2 id="problem-title">The demo works. Production is where it breaks.</h2>
+          <p class="section-lead">A prototype takes a week. Then the real questions arrive.</p>
+          <a class="link-arrow" href="agent-ready-checklist.html">The 8 checks I run before go-live <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="q-list">
+          <li class="q"><span class="ico ico-rose"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><p>Can one customer's data leak to another?</p></li>
+          <li class="q"><span class="ico ico-amber"><svg class="i" aria-hidden="true"><use href="#i-message-alert"/></svg></span><p>What if a ticket or a web page tells the model what to do?</p></li>
+          <li class="q"><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><p>Which actions can the agent take alone?</p></li>
+          <li class="q"><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg></span><p>What does it cost, and what stops a runaway loop?</p></li>
+          <li class="q"><span class="ico ico-emerald"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><p>Did the next model version make it worse?</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="offers" aria-labelledby="offers-title">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="kicker">Services</p>
+          <h2 id="offers-title">Three ways to work together</h2>
+          <p class="section-lead">Fixed scope, fixed price. You work directly with me, the engineer doing the work.</p>
+        </div>
+        <div class="pricing">
+          <article class="plan plan-featured" id="assessment">
+            <span class="plan-badge">Start here</span>
+            <h3 class="plan-name"><span class="ico ico-grad"><svg class="i" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span>Agent-Ready Assessment</h3>
+            <p class="plan-price"><span class="amount">US$2,500</span><span class="per">fixed</span></p>
+            <ul class="chips plan-meta"><li>5 business days</li></ul>
+            <ul class="ticks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Top 3 AI use cases, ranked by value and risk</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Reference architecture and risk review</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Eval plan and a fixed quote for the build</span></li>
+            </ul>
+            <p class="credit"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span>100% credited toward a Sprint signed within 30 days</span></p>
+            <div class="plan-cta">
+              <a class="btn btn-primary" href="mailto:gabriel.mhb@gmail.com?subject=Agent-Ready%20Assessment">Request the Assessment</a>
+              <a class="btn btn-outline" href="assessment.html">What you receive</a>
+            </div>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan-name"><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span>MCP Server Sprint</h3>
+            <p class="plan-price"><span class="from">From</span><span class="amount">US$7,500</span></p>
+            <ul class="chips plan-meta"><li>3–4 weeks</li><li>PRs in your repo</li></ul>
+            <p class="plan-desc">Over your existing APIs, for Claude, ChatGPT, Copilot and other AI clients.</p>
+            <ul class="ticks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>5–10 tools over your APIs</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>MCP-spec auth, tenant isolation, allow-lists</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Fail-closed controls and an eval suite in CI</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Telemetry, cost tracking, docs and handoff</span></li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-outline" href="mailto:gabriel.mhb@gmail.com">Email me</a>
+            </div>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan-name"><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></span>Fractional AI Engineer</h3>
+            <p class="plan-price"><span class="from">From</span><span class="amount">US$1,800</span><span class="per">/month</span></p>
+            <ul class="chips plan-meta"><li>3-month minimum</li></ul>
+            <div class="tiers">
+              <p class="tier"><b>Lite</b><span>US$1,800/mo</span><small>up to 12 h</small></p>
+              <p class="tier"><b>Core</b><span>US$3,000/mo</span><small>up to 24 h</small></p>
+            </div>
+            <ul class="ticks">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>New tools, features and model swaps</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Eval regression on every change</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Cost control and review of your team's AI PRs</span></li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Weekly 30-min call; async replies within one business day</span></li>
+            </ul>
+            <div class="plan-cta">
+              <a class="btn btn-outline" href="mailto:gabriel.mhb@gmail.com">Email me</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proof" aria-labelledby="proof-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Proof</p>
+          <h2 id="proof-title">Built, shipped and running</h2>
+        </div>
+        <div class="proof-grid">
+          <article class="proof">
+            <div class="proof-head"><span class="ico ico-grad"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg></span><span class="proof-name">integridens</span><span class="status">In production</span></div>
+            <div class="proof-body">
+              <ul class="tags"><li>SaaS I co-founded</li><li>.NET 10</li><li>AI agents</li></ul>
+              <h3>Integridens: AI agents in production</h3>
+              <p>AI agents browse; plain code does everything that has to be exact.</p>
+              <div class="claim"><span class="claim-big">0</span><p>claim statuses set by hand: paid, denied and recovered come only from the insurer's statement</p></div>
+              <ul class="ticks">
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Insurer payment statements read automatically from PDF, in batches, with duplicate protection</span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>An autonomous agent that reviews on its own: zero reviews triggered by hand</span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>7,000+ automated tests and 37 custom Roslyn analyzer rules</span></li>
+              </ul>
+              <div class="proof-links">
+                <a class="link-arrow" href="case-study-integridens.html">Read the case study <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof">
+            <div class="proof-head"><span class="ico ico-violet"><svg class="i" aria-hidden="true"><use href="#i-git-pr"/></svg></span><span class="proof-name">integricode</span><span class="status status-violet">Open source</span></div>
+            <div class="proof-body">
+              <ul class="tags"><li>.NET 10</li><li>Microsoft Agent Framework</li></ul>
+              <h3>Integricode: an AI code reviewer that has to show its evidence</h3>
+              <p>OpenAI, Azure OpenAI and Anthropic behind one <code>IChatClient</code>. Reviews a production SaaS codebase.</p>
+              <div class="claim"><p>A finding is published only if it points at a real changed line and quotes the requirement word for word.</p></div>
+              <div class="proof-links">
+                <a class="link-arrow" href="https://github.com/GabrielBels/integricode-demo/pull/1">See it catch an off-by-one that 8 passing tests missed <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                <a class="link-arrow" href="https://github.com/GabrielBels/integricode"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> Source on GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proof">
+            <div class="proof-head"><span class="ico ico-cyan"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg></span><span class="proof-name">mira</span><span class="status status-cyan">Autonomous</span></div>
+            <div class="proof-body">
+              <ul class="tags"><li>Ticket to PR</li><li>AI engineering</li></ul>
+              <h3>Mira: from ticket to reviewed pull request, autonomously</h3>
+              <p>An autonomous AI engineering agent I built. It picks up tickets, investigates the codebase, writes the change in an isolated worker and opens the PR on its own.</p>
+              <ul class="ticks">
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>A deterministic kernel holds every permission</span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>An independent AI review gates each PR</span></li>
+                <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Every external action is journaled</span></li>
+              </ul>
+              <div class="claim claim-end"><p>People only approve the merge.</p></div>
+            </div>
+          </article>
+        </div>
+
+        <a class="repo" href="https://github.com/GabrielBels/agent-ready-mcp-dotnet">
+          <span class="repo-icon"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></span>
+          <span class="repo-text">
+            <span class="repo-kicker">Public reference repo · MIT</span>
+            <strong>GabrielBels/agent-ready-mcp-dotnet</strong>
+            <span>Reference MCP server in .NET 10: tenant isolation, fail-closed guardrails, audit and offline evals.</span>
+          </span>
+          <span class="btn btn-ghost">View on GitHub <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="principles-title">
+      <div class="wrap">
+        <div class="principles">
+          <div class="principles-main">
+            <p class="kicker kicker-dark">How I build AI features</p>
+            <h2 id="principles-title">The model proposes. <span class="grad-text">Code decides.</span></h2>
+            <p>Money, permissions and customer data are checked in plain code before anything counts.</p>
+          </div>
+          <div class="mini-flow" aria-hidden="true">
+            <div class="mini-step"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg><span><b>model</b> proposes refund_invoice</span></div>
+            <div class="mini-arrow"></div>
+            <div class="mini-step"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span><b>code</b> checks tenant, scope, allow-list</span></div>
+            <div class="mini-arrow"></div>
+            <div class="mini-split">
+              <div class="mini-step ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>it counts</span></div>
+              <div class="mini-step no"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span>run stops</span></div>
+            </div>
+          </div>
+          <ul class="principle-list">
+            <li><span class="ico ico-dark"><svg class="i" aria-hidden="true"><use href="#i-message-alert"/></svg></span>Untrusted input stays data</li>
+            <li><span class="ico ico-dark"><svg class="i" aria-hidden="true"><use href="#i-power"/></svg></span>Off by default, fail closed</li>
+            <li><span class="ico ico-dark"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg></span>Evals before release</li>
+            <li><span class="ico ico-dark"><svg class="i" aria-hidden="true"><use href="#i-git-pr"/></svg></span>Your repo, your PRs, your IP</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Process</p>
+          <h2 id="process-title">How it works</h2>
+        </div>
+        <ol class="timeline">
+          <li>
+            <span class="t-num">01</span>
+            <h3>Fit call</h3>
+            <ul class="chips"><li>30 min · no cost</li></ul>
+            <p>Your product, stack and goals.</p>
+          </li>
+          <li>
+            <span class="t-num">02</span>
+            <h3>Agent-Ready Assessment</h3>
+            <ul class="chips"><li>5 business days</li></ul>
+            <p>Report, readout call, fixed quote.</p>
+          </li>
+          <li>
+            <span class="t-num">03</span>
+            <h3>Sprint</h3>
+            <ul class="chips"><li>3–4 weeks</li></ul>
+            <p>PRs in your repo, a demo every week.</p>
+          </li>
+          <li>
+            <span class="t-num">04</span>
+            <h3>Retainer</h3>
+            <ul class="chips"><li>optional</li></ul>
+            <p>I keep improving what we shipped.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about">
+          <img class="avatar" src="images/gabriel-belisario.webp" width="176" height="176" alt="Gabriel Belisario" loading="lazy" decoding="async">
+          <div>
+            <p class="kicker">About</p>
+            <h2 id="about-title">Gabriel Belisario</h2>
+            <p>Engineer in Brazil. Production software since 2021, working with US teams since 2023. Co-founder of Integridens.</p>
+            <ul class="chips"><li>Kafka</li><li>MassTransit</li><li>GraphQL</li><li>PostgreSQL</li></ul>
+          </div>
+          <div class="about-links">
+            <a class="btn btn-outline btn-sm" href="https://www.linkedin.com/in/gabrielbels/"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+            <a class="btn btn-outline btn-sm" href="https://github.com/GabrielBels"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="wrap split">
+        <div class="split-intro">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Common questions</h2>
+          <p class="section-lead">Anything else? Email me.</p>
+          <a class="link-arrow" href="mailto:gabriel.mhb@gmail.com">gabriel.mhb@gmail.com <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Do you only work with .NET?</summary>
+            <p>No. .NET is where I go deepest, but I also build in Python, TypeScript/Node.js and Go — I work in the stack your product already uses.</p>
+          </details>
+          <details>
+            <summary>Which AI providers do you work with?</summary>
+            <p>It depends on the project: your data, cost and compliance needs decide. I've shipped with Azure OpenAI, OpenAI and Anthropic, behind a provider-agnostic layer so switching is a configuration change.</p>
+          </details>
+          <details>
+            <summary>Who owns the code?</summary>
+            <p>As a rule, you own everything I build for you once it's paid for. The SOW states it per project. Open-source tools I published before stay under their own licenses.</p>
+          </details>
+          <details>
+            <summary>What if the Assessment says we shouldn't build it yet?</summary>
+            <p>Then you've saved the cost of a Sprint, and you keep the report with what to fix first.</p>
+          </details>
+          <details>
+            <summary>What time zone are you in?</summary>
+            <p>Brazil (UTC−3), 1–2 hours ahead of US Eastern. Cadence is agreed per project; as a rule, async-first with one scheduled call a week in your business hours.</p>
+          </details>
+          <details>
+            <summary>How do contracts and payments work?</summary>
+            <p>A short services agreement and a statement of work per engagement, signed directly with my company. A deposit is due upfront; the SOW sets the rest of the schedule. Invoices in USD.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title">Is your product <span class="grad-text">agent-ready?</span></h2>
+        <p>One 30-minute call, a straight answer.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="mailto:gabriel.mhb@gmail.com">Email me <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost btn-lg" href="assessment.html">See the Assessment</a>
+        </div>
+        <ul class="cta-contacts"><li><a href="mailto:gabriel.mhb@gmail.com" aria-label="Email: gabriel.mhb@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>gabriel.mhb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/gabrielbels/"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li><li><a href="https://t.me/gbelisario" aria-label="Telegram: @gbelisario"><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg>@gbelisario</a></li><li><a href="https://wa.me/5531972358366"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="logo" aria-hidden="true">GB</span><span class="brand-name">Gabriel Belisario</span></a>
+        <p>Production AI agents and MCP servers for B2B SaaS teams, in the stack you already use.</p>
+        <ul class="footer-contacts"><li><a href="mailto:gabriel.mhb@gmail.com" aria-label="Email: gabriel.mhb@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>gabriel.mhb@gmail.com</a></li><li><a href="https://www.linkedin.com/in/gabrielbels/"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li><li><a href="https://t.me/gbelisario" aria-label="Telegram: @gbelisario"><svg class="i" aria-hidden="true"><use href="#i-telegram"/></svg>@gbelisario</a></li><li><a href="https://wa.me/5531972358366"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li></ul>
+      </div>
+      <nav class="footer-col" aria-label="Pages">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#offers">Services and prices</a></li>
+          <li><a href="case-study-integridens.html">Case study</a></li>
+          <li><a href="agent-ready-checklist.html">Agent-Ready checklist</a></li>
+          <li><a href="assessment.html">Assessment</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          
+          <li><a href="https://github.com/GabrielBels">GitHub</a></li>
+          <li><a href="https://github.com/GabrielBels/agent-ready-mcp-dotnet">Reference MCP server</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap">
+      <div class="footer-bottom">
+        <p>© 2026 Gabriel Belisario · Brazil</p>
+        <p>No cookies, no trackers, no third-party requests.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
