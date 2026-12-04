@@ -336,13 +336,11 @@ code {
 .t-key { color: #93c5fd; }
 .t-str { color: #fcd34d; }
 .t-acc { color: #bfdbfe; }
-.t-warn { color: #fdba74; }
-.t-pass, .t-deny { font-weight: 700; border-radius: 4px; padding: 0 0.3em; }
+.t-pass { font-weight: 700; border-radius: 4px; padding: 0 0.3em; }
 .t-pass { color: #052e16; background: #4ade80; }
-.t-deny { color: #fff; background: #dc2626; }
-.t-block {
-  font-weight: 700; letter-spacing: 0.04em; color: #fecaca;
-  background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.5); border-radius: 5px; padding: 0.05em 0.45em;
+.t-done {
+  font-weight: 700; letter-spacing: 0.04em; color: #bbf7d0;
+  background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.5); border-radius: 5px; padding: 0.05em 0.45em;
 }
 @media (max-width: 480px) {
   .term pre { font-size: 0.7rem; padding: 1rem 1rem 1.1rem; }

@@ -53,26 +53,28 @@
           </div>
         </div>
         <figure class="term">
-          <div class="term-bar" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span><span class="term-title">mcp-server · tools/call</span><span class="term-tag">example</span></div>
-<pre aria-label="Illustrative log: a support ticket's injected text asks for a refund; the tenant, scope and allow-list checks deny the tool call and nothing runs."><code><span class="t-dim">$</span> mcp call <span class="t-acc">refund_invoice</span>
-  <span class="t-dim">{</span> <span class="t-key">"invoice"</span>: <span class="t-str">"INV-2041"</span>, <span class="t-key">"tenant"</span>: <span class="t-str">"globex"</span> <span class="t-dim">}</span>
-  <span class="t-dim">source: ticket #4821 ·</span> <span class="t-warn">injection flagged</span>
+          <div class="term-bar" aria-hidden="true"><span class="dots"><span></span><span></span><span></span></span><span class="term-title">agent · billing-support</span><span class="term-tag">example</span></div>
+<pre aria-label="Illustrative agent run: the agent reads a support ticket about a double charge, looks up the invoices, finds the duplicate and proposes a refund; code checks the tenant, the refund policy and the duplicate before the refund is issued."><code><span class="t-dim">$</span> agent run <span class="t-acc">billing-support</span>
+  <span class="t-dim">ticket #4821 ·</span> <span class="t-str">"We were charged twice"</span>
 
-<span class="t-pass">PASS</span> auth    <span class="t-dim">token ok · tenant=</span>acme
-<span class="t-pass">PASS</span> tenant  <span class="t-dim">from token · arg ignored</span>
-<span class="t-deny">DENY</span> scope   <span class="t-dim">requires</span> invoices:write
-<span class="t-deny">DENY</span> allow   <span class="t-dim">tool disabled for</span> acme
+<span class="t-key">agent</span>  get_invoices  <span class="t-dim">acme · 2 found</span>
+<span class="t-key">agent</span>  compare       <span class="t-dim">INV-2041 = INV-2042</span>
+<span class="t-key">agent</span>  propose       refund INV-2042 <span class="t-dim">· US$480</span>
 
-<span class="t-block">BLOCKED</span> <span class="t-dim">fail closed · 0 side effects</span>
-<span class="t-dim">audit    acme · refund_invoice · #9f3c1e</span></code></pre>
-          <figcaption class="term-foot"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>Injected ticket text asks for a refund. Code says no.</figcaption>
+<span class="t-pass">PASS</span> tenant  <span class="t-dim">from token ·</span> acme
+<span class="t-pass">PASS</span> policy  <span class="t-dim">US$480 ≤ US$500 limit</span>
+<span class="t-pass">PASS</span> proof   <span class="t-dim">duplicate re-checked in code</span>
+
+<span class="t-done">DONE</span> <span class="t-dim">refund issued · reply queued</span>
+<span class="t-dim">audit acme · refund_invoice · #9f3c1e</span></code></pre>
+          <figcaption class="term-foot"><svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>The agent does the work. Code checks every step that moves money.</figcaption>
         </figure>
       </div>
       <div class="wrap">
-        <p class="stats-cap">Integridens, in production</p>
+        <p class="stats-cap">From agents I built</p>
         <ul class="stats">
-          <li><span class="stat-num">7,000+</span><span class="stat-label">automated tests in the platform</span></li>
-          <li><span class="stat-num">37</span><span class="stat-label">custom Roslyn analyzer rules</span></li>
+          <li><span class="stat-num">0</span><span class="stat-label">claim statuses set by hand at Integridens</span></li>
+          <li><span class="stat-num">100%</span><span class="stat-label">of Mira's pull requests reviewed by an independent AI</span></li>
           <li><span class="stat-num">US$0.21</span><span class="stat-label">reference cost of one agent run</span></li>
         </ul>
       </div>
